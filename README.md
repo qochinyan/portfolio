@@ -1,10 +1,53 @@
-# Getting Started with Create React App
+# Aren Qochinyan — Portfolio
 
-+ You can open this website here [website](https://qochinyan.github.io/portfolio).
+Personal portfolio site built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **next-themes**.
 
-### ```npm start```
+## Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Next.js 15 / React 19 / TypeScript
+- Tailwind CSS v4 (with shadcn-style design tokens)
+- Motion (Framer Motion) for animations
+- next-themes for light/dark
+- Lucide icons
+- Geist font
 
-> ## Here were used Redux/Typscript/scss
+## Sections
+
+- Hero with animated background and CTAs
+- About with stats and highlights
+- Selected work (project case studies)
+- Experience timeline
+- Tech stack (grouped)
+- Testimonials
+- Contact CTA
+
+## Local development
+
+```bash
+npm install
+npm run dev   # http://localhost:3000
+```
+
+Other scripts:
+
+```bash
+npm run build      # production build
+npm run start      # serve production build
+npm run typecheck  # tsc --noEmit
+npm run lint       # eslint
+```
+
+## Editing content
+
+All copy lives in two files:
+
+- `src/lib/site.ts` — name, role, social, nav
+- `src/lib/data.ts` — projects, experience, stack, testimonials, stats
+
+Each placeholder is marked with a `// TODO` comment. Replace before going live.
+
+The CV PDF lives at `public/CV-Aren-Qochinyan.pdf`.
+
+## Deployment
+
+Recommended: **Vercel** (one-click). For a custom domain set `site.url` in `src/lib/site.ts`.
