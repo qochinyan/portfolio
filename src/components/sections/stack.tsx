@@ -6,37 +6,44 @@ import { stack } from "@/lib/data";
 
 export function Stack() {
   return (
-    <Section
-      id="stack"
-      eyebrow="Tech stack"
-      title="Tools I reach for."
-      description="The day-to-day. I'm opinionated where it matters and pragmatic everywhere else — I pick what fits the team and the problem."
-    >
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {stack.map((group, gi) => (
-          <motion.div
-            key={group.group}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.4, delay: gi * 0.05 }}
-            className="rounded-2xl border border-border/70 bg-card/40 p-6 backdrop-blur"
-          >
-            <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-              {group.group}
-            </h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-full border border-border/70 bg-background/50 px-3 py-1.5 text-sm text-foreground/90 transition hover:border-foreground/30"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        ))}
+    <Section id="stack" number="04" label="Stack">
+      <div className="py-16 md:py-24">
+        <motion.h2
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="max-w-3xl font-serif text-[40px] leading-[1.02] tracking-tight sm:text-[56px] md:text-[64px]"
+        >
+          What I <em>reach for.</em>
+        </motion.h2>
+        <p className="mt-6 max-w-xl text-muted-foreground">
+          Opinionated where it matters, pragmatic everywhere else. I pick what
+          fits the team and the problem.
+        </p>
+
+        <div className="mt-14 grid grid-cols-2 gap-x-10 gap-y-12 border-t border-border/70 pt-12 md:grid-cols-3 lg:grid-cols-5">
+          {stack.map((group, gi) => (
+            <motion.div
+              key={group.group}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.4, delay: gi * 0.05 }}
+            >
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                {group.group}
+              </p>
+              <ul className="mt-4 space-y-2">
+                {group.items.map((item) => (
+                  <li key={item} className="text-[15px] text-foreground/90">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </Section>
   );

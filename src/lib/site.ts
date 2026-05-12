@@ -16,10 +16,15 @@ export const site = {
     email: "mailto:arenqochinyan5@gmail.com"
   },
   nav: [
-    { href: "#about", label: "About" },
-    { href: "#projects", label: "Work" },
-    { href: "#experience", label: "Experience" },
-    { href: "#stack", label: "Stack" },
-    { href: "#contact", label: "Contact" }
+    { href: "/#about", label: "About" },
+    { href: "/#projects", label: "Work" },
+    { href: "/#experience", label: "Experience" },
+    { href: "/#stack", label: "Stack" },
+    { href: "/#contact", label: "Contact" }
+  ],
+  meta: [
+    { href: "/now", label: "Now" },
+    { href: "/writing", label: "Writing" },
+    { href: "/uses", label: "Uses" }
   ]
 } as const;

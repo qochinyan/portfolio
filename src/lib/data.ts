@@ -1,5 +1,16 @@
 // PLACEHOLDER CONTENT — replace each TODO with real data before going live.
 
+export type CaseStudy = {
+  role: string;
+  team: string;
+  duration: string;
+  context: string; // 1-2 paragraph context
+  decisions: { title: string; body: string }[];
+  architecture: string[]; // bullet points describing the system
+  learnings: string[];
+  metrics: { label: string; value: string }[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -11,6 +22,7 @@ export type Project = {
   links: { live?: string; code?: string; case?: string };
   featured?: boolean;
   year: string;
+  caseStudy?: CaseStudy;
 };
 
 export const projects: Project[] = [
@@ -30,9 +42,50 @@ export const projects: Project[] = [
       "Lifted activation from 34% → 61% via onboarding redesign"
     ],
     stack: ["Next.js", "TypeScript", "tRPC", "Postgres", "ClickHouse", "Stripe", "AWS"],
-    links: { live: "https://example.com", code: "https://github.com/qochinyan", case: "#" },
+    links: { live: "https://example.com", code: "https://github.com/qochinyan", case: "/work/fintrack" },
     featured: true,
-    year: "2025"
+    year: "2025",
+    caseStudy: {
+      role: "Tech lead, fullstack",
+      team: "4 engineers, 1 designer, 1 PM",
+      duration: "11 months · launched Q2 2025",
+      context:
+        "FinTrack started as a spreadsheet replacement for a single agency, then grew into a multi-tenant SaaS used by ~600 SMBs across 8 countries. I joined as the second engineer and led the rebuild from a Rails monolith into a modular Next.js + tRPC + Postgres app, owning architecture, billing, and the real-time reporting pipeline.",
+      decisions: [
+        {
+          title: "Postgres row-level security over service-side filtering",
+          body: "RLS pushed tenant isolation into the database, removing entire classes of access bugs. We pay a small query-plan tax for the safety; haven't had a single tenant-leak incident in 14 months."
+        },
+        {
+          title: "ClickHouse for reports, Postgres for everything else",
+          body: "Reports were killing OLTP perf. Streaming ledger events into ClickHouse via Debezium gave us sub-second p95 on dashboards while keeping the transactional store boring."
+        },
+        {
+          title: "tRPC, not GraphQL",
+          body: "Single team, single client. tRPC's type-safety + the velocity of skipping a separate schema was worth more than GraphQL's tooling. We can swap later if multiple clients show up."
+        }
+      ],
+      architecture: [
+        "Next.js App Router on Vercel · React Server Components for the bulk of pages",
+        "tRPC server in Edge runtime where latency matters, Node runtime for heavy work",
+        "Postgres on Neon · Drizzle ORM · row-level security keyed on tenant_id",
+        "ClickHouse on self-hosted EC2 · Debezium → Kafka → CH ingestion pipeline",
+        "Stripe Billing for subscriptions, usage-based metering for premium tier",
+        "Inngest for async jobs (close-of-month, exports, webhooks)",
+        "Sentry + PostHog + custom on-call dashboard in Grafana"
+      ],
+      learnings: [
+        "RLS is amazing for safety but punishes you on poorly-indexed queries — invest in pg_stat_statements early.",
+        "We over-rotated on micro-services for ~3 months. Pulled them back into a modular monolith. Net latency win, halved on-call load.",
+        "Observability before scale, not after. The day we needed it most we already had it."
+      ],
+      metrics: [
+        { label: "Tenants at GA", value: "612" },
+        { label: "p95 hot endpoints", value: "180ms" },
+        { label: "Close-of-month time", value: "3 days → 2 hrs" },
+        { label: "Activation rate", value: "34% → 61%" }
+      ]
+    }
   },
   {
     // TODO: replace

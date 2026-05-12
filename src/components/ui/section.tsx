@@ -3,43 +3,36 @@ import { cn } from "@/lib/utils";
 
 export function Section({
   id,
-  eyebrow,
-  title,
-  description,
+  number,
+  label,
   children,
   className,
   ...props
 }: {
   id?: string;
-  eyebrow?: string;
-  title?: ReactNode;
-  description?: ReactNode;
+  number?: string;
+  label?: string;
   children?: ReactNode;
 } & HTMLAttributes<HTMLElement>) {
   return (
-    <section id={id} className={cn("py-24 sm:py-32", className)} {...props}>
-      <div className="mx-auto max-w-6xl px-6">
-        {(eyebrow || title || description) && (
-          <header className="mb-14 max-w-3xl">
-            {eyebrow && (
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-[hsl(var(--accent))]">
-                {eyebrow}
-              </p>
+    <section id={id} className={cn("relative", className)} {...props}>
+      {(number || label) && (
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="flex items-baseline gap-6 border-t border-border/70 pt-8">
+            {number && (
+              <span className="font-mono text-xs tracking-widest text-muted-foreground tabular">
+                {number}
+              </span>
             )}
-            {title && (
-              <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-                {title}
-              </h2>
+            {label && (
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                {label}
+              </span>
             )}
-            {description && (
-              <p className="mt-4 text-pretty text-base text-muted-foreground sm:text-lg">
-                {description}
-              </p>
-            )}
-          </header>
-        )}
-        {children}
-      </div>
+          </div>
+        </div>
+      )}
+      <div className="mx-auto max-w-6xl px-6">{children}</div>
     </section>
   );
 }

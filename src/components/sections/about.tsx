@@ -2,84 +2,84 @@
 
 import { motion } from "motion/react";
 import { Section } from "@/components/ui/section";
+import { Counter } from "@/components/ui/counter";
 import { stats } from "@/lib/data";
-
-const highlights = [
-  // TODO: tune to your actual story
-  "End-to-end ownership: from API design to shipped UI to on-call.",
-  "Pragmatic — pick boring tech where it fits, lean modern where it pays off.",
-  "Care a lot about DX, observability, and test-first on the parts that matter.",
-  "Comfortable as IC and as tech-lead; mentored juniors at every step."
-];
 
 export function About() {
   return (
-    <Section
-      id="about"
-      eyebrow="About"
-      title="Engineer first, builder always."
-      description="I've spent the last ~6 years shipping web products end-to-end across SaaS, dev tools, and design tooling. I care about the craft, the user, and the team — in that order."
-    >
-      <div className="grid gap-12 lg:grid-cols-5">
-        <div className="lg:col-span-3">
+    <Section id="about" number="01" label="About">
+      <div className="grid grid-cols-12 gap-6 py-16 md:py-24">
+        <div className="col-span-12 md:col-span-7">
+          <motion.h2
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="font-serif text-[40px] leading-[1.02] tracking-tight sm:text-[56px] md:text-[64px]"
+          >
+            Half product engineer,
+            <br />
+            half <em>systems thinker.</em>
+          </motion.h2>
+
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6 text-base leading-relaxed text-muted-foreground sm:text-lg"
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mt-10 max-w-2xl space-y-6 text-base leading-relaxed text-muted-foreground sm:text-[17px]"
           >
             <p>
-              {/* TODO: replace with your actual story */}
-              I started writing code as a teenager, fell in love with the web, and
-              never really left. Today I work as a senior fullstack engineer —
-              splitting time between product engineering, system design, and
-              shaping how teams build software.
+              I&apos;ve spent the last six years shipping web products end-to-end &mdash;
+              SaaS dashboards, dev tools, design tooling. I&apos;m the engineer you put
+              on the fuzzy problem: the one nobody wants to scope, that touches
+              three teams, and that ships next quarter.
             </p>
             <p>
-              My favorite problems sit at the seam between frontend and backend:
-              API contracts that age well, latency budgets, auth that doesn&apos;t
-              leak, design systems that survive the second year. I&apos;m happiest
-              when I can take a fuzzy product brief and walk it through to
-              production myself.
+              My favourite work sits at the seam between frontend and backend.
+              API contracts that age well. Latency budgets. Auth that
+              doesn&apos;t leak. Design systems that survive the second year.
+              I&apos;m happiest taking a brief from <em>maybe</em> to{" "}
+              <em>in production</em> by myself.
+            </p>
+            <p>
+              I write opinionated TypeScript, ship fast on Next.js + Postgres,
+              and have strong feelings about test pyramids, feature flags, and
+              the cost of premature abstraction.
             </p>
           </motion.div>
-
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-            {highlights.map((h, i) => (
-              <motion.li
-                key={h}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.4, delay: 0.05 * i }}
-                className="flex items-start gap-3 rounded-2xl border border-border/70 bg-card/40 p-4 backdrop-blur"
-              >
-                <span className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--accent))]" />
-                <span className="text-sm text-foreground/90">{h}</span>
-              </motion.li>
-            ))}
-          </ul>
         </div>
 
-        <div className="lg:col-span-2">
-          <div className="grid grid-cols-2 gap-3">
-            {stats.map((s, i) => (
-              <motion.div
+        <div className="col-span-12 md:col-span-5 md:pl-8">
+          <motion.dl
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="divide-y divide-border/70 border-y border-border/70"
+          >
+            {stats.map((s) => (
+              <div
                 key={s.label}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.4, delay: 0.05 * i }}
-                className="rounded-2xl border border-border/70 bg-card/40 p-5 backdrop-blur"
+                className="flex items-baseline justify-between gap-6 py-5"
               >
-                <div className="text-3xl font-semibold tracking-tight">{s.value}</div>
-                <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                   {s.label}
-                </div>
-              </motion.div>
+                </dt>
+                <dd className="font-serif text-3xl tabular">
+                  <Counter value={s.value} />
+                </dd>
+              </div>
             ))}
-          </div>
+          </motion.dl>
+
+          <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            Currently
+          </p>
+          <p className="mt-3 text-[15px] leading-relaxed text-foreground/90">
+            Open to senior fullstack roles in the EU or fully remote. Selectively
+            consulting through 2026.
+          </p>
         </div>
       </div>
     </Section>

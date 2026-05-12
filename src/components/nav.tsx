@@ -4,6 +4,9 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AnimatedLink } from "@/components/ui/animated-link";
+import { Magnetic } from "@/components/ui/magnetic";
+import { CommandPaletteTrigger } from "@/components/command-palette";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 
@@ -28,52 +31,63 @@ export function Nav() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all",
+        "fixed inset-x-0 top-0 z-40 transition-colors",
         scrolled
-          ? "border-b border-border/70 bg-background/70 backdrop-blur-xl"
+          ? "border-b border-border/60 bg-background/80 backdrop-blur-xl"
           : "border-b border-transparent"
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link
           href="#top"
-          className="flex items-center gap-2 text-sm font-semibold tracking-tight"
+          aria-label="Home"
+          className="group flex items-baseline gap-2 text-sm tracking-tight"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-foreground text-background text-[11px] font-bold">
-            AQ
+          <span className="font-serif text-[22px] leading-none">Aren Qochinyan</span>
+          <span
+            className="hidden sm:inline-block h-1.5 w-1.5 rounded-full bg-[hsl(var(--accent))]"
+            aria-hidden
+          />
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:inline">
+            Fullstack
           </span>
-          <span className="hidden sm:inline">{site.name}</span>
         </Link>
 
         <nav className="hidden md:block">
-          <ul className="flex items-center gap-1">
-            {site.nav.map((item) => (
-              <li key={item.href}>
-                <a
+          <ul className="flex items-center gap-7">
+            {site.nav.map((item, i) => (
+              <li key={item.href} className="flex items-baseline gap-2">
+                <span className="font-mono text-[10px] text-muted-foreground tabular">
+                  0{i + 1}
+                </span>
+                <AnimatedLink
                   href={item.href}
-                  className="rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground"
+                  className="text-sm text-muted-foreground"
                 >
                   {item.label}
-                </a>
+                </AnimatedLink>
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="flex items-center gap-2">
+          <CommandPaletteTrigger />
           <ThemeToggle />
-          <a
-            href={site.cv}
-            download
-            className="hidden md:inline-flex h-9 items-center rounded-full bg-foreground px-4 text-sm font-medium text-background transition hover:bg-foreground/90"
-          >
-            Download CV
-          </a>
+          <Magnetic className="hidden md:inline-block">
+            <a
+              href={site.cv}
+              download
+              className="inline-flex h-9 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition hover:bg-foreground/90"
+            >
+              CV
+            </a>
+          </Magnetic>
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="grid h-9 w-9 place-items-center rounded-full border border-border/70 text-muted-foreground md:hidden"
+            className="grid h-9 w-9 place-items-center rounded-md border border-border text-muted-foreground md:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -81,15 +95,18 @@ export function Nav() {
       </div>
 
       {open && (
-        <div className="border-t border-border/70 bg-background/95 backdrop-blur-xl md:hidden">
+        <div className="border-t border-border/60 bg-background/95 backdrop-blur-xl md:hidden">
           <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4">
-            {site.nav.map((item) => (
+            {site.nav.map((item, i) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-md px-2 py-3 text-base text-foreground"
+                  className="flex items-baseline gap-3 rounded-md px-2 py-3 text-base text-foreground"
                 >
+                  <span className="font-mono text-[11px] text-muted-foreground tabular">
+                    0{i + 1}
+                  </span>
                   {item.label}
                 </a>
               </li>
@@ -99,7 +116,7 @@ export function Nav() {
                 href={site.cv}
                 download
                 onClick={() => setOpen(false)}
-                className="block rounded-full bg-foreground px-4 py-3 text-center text-sm font-medium text-background"
+                className="block rounded-md bg-foreground px-4 py-3 text-center text-sm font-medium text-background"
               >
                 Download CV
               </a>

@@ -1,61 +1,79 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/section";
+import { AnimatedLink } from "@/components/ui/animated-link";
+import { Magnetic } from "@/components/ui/magnetic";
 import { site } from "@/lib/site";
 
 export function Contact() {
   return (
-    <Section id="contact">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.5 }}
-        className="relative overflow-hidden rounded-3xl border border-border/70 bg-card/40 p-10 text-center backdrop-blur sm:p-16"
-      >
-        <div aria-hidden className="absolute inset-0 -z-10 bg-radial-fade opacity-70" />
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-[hsl(var(--accent))]">
-          Get in touch
-        </p>
-        <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-5xl">
-          Have a role, a project, or an idea?
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground sm:text-lg">
-          I&apos;m currently open to senior fullstack roles and selective consulting. The
-          fastest way to reach me is email — I usually respond within a day.
-        </p>
+    <Section id="contact" number="06" label="Contact">
+      <div className="grid grid-cols-12 gap-6 py-24 md:py-32">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="col-span-12 md:col-span-8"
+        >
+          <h2 className="font-serif text-[56px] leading-[0.98] tracking-tight sm:text-[88px] md:text-[120px]">
+            Have a <em className="text-[hsl(var(--accent))]">role</em>,
+            <br /> a <em>project</em>, an <em>idea?</em>
+          </h2>
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            I&apos;m open to senior fullstack roles and selective consulting.
+            Email is fastest &mdash; I usually reply within a day.
+          </p>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={site.social.email}
-            className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition hover:bg-foreground/90"
-          >
-            <Mail className="h-4 w-4" />
-            {site.email}
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-          <a
-            href={site.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-full border border-border/80 bg-background/40 px-5 text-sm font-medium text-foreground backdrop-blur transition hover:border-foreground/30"
-          >
-            <Linkedin className="h-4 w-4" />
-            LinkedIn
-          </a>
-          <a
-            href={site.social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-full border border-border/80 bg-background/40 px-5 text-sm font-medium text-foreground backdrop-blur transition hover:border-foreground/30"
-          >
-            <Github className="h-4 w-4" />
-            GitHub
-          </a>
-        </div>
-      </motion.div>
+          <div className="mt-10 flex flex-wrap items-center gap-5">
+            <Magnetic>
+              <a
+                href={site.social.email}
+                className="group inline-flex h-14 items-center gap-3 rounded-md bg-foreground px-7 text-base font-medium text-background transition hover:bg-foreground/90"
+              >
+                {site.email}
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </Magnetic>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="col-span-12 md:col-span-4 md:pl-8"
+        >
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            Also reachable on
+          </p>
+          <ul className="mt-5 space-y-2 text-[15px]">
+            <li>
+              <AnimatedLink href={site.social.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn <span className="font-mono text-xs">↗</span>
+              </AnimatedLink>
+            </li>
+            <li>
+              <AnimatedLink href={site.social.github} target="_blank" rel="noopener noreferrer">
+                GitHub <span className="font-mono text-xs">↗</span>
+              </AnimatedLink>
+            </li>
+            <li>
+              <AnimatedLink href={site.social.x} target="_blank" rel="noopener noreferrer">
+                X / Twitter <span className="font-mono text-xs">↗</span>
+              </AnimatedLink>
+            </li>
+          </ul>
+
+          <p className="mt-12 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            Based in
+          </p>
+          <p className="mt-3 text-[15px] text-foreground/90">{site.location}</p>
+        </motion.div>
+      </div>
     </Section>
   );
 }

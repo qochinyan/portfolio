@@ -1,37 +1,72 @@
 "use client";
 
-import { motion } from "motion/react";
-import { Quote } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Section } from "@/components/ui/section";
 import { testimonials } from "@/lib/data";
 
 export function Testimonials() {
+  const [i, setI] = useState(0);
+  const t = testimonials[i];
+
+  useEffect(() => {
+    const id = setInterval(() => setI((v) => (v + 1) % testimonials.length), 7000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <Section
-      eyebrow="Kind words"
-      title="What people I've worked with say."
-      description="A few quotes from managers, peers, and clients."
-    >
-      <div className="grid gap-4 md:grid-cols-3">
-        {testimonials.map((t, i) => (
-          <motion.figure
-            key={t.name}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.4, delay: i * 0.05 }}
-            className="flex flex-col rounded-2xl border border-border/70 bg-card/40 p-6 backdrop-blur"
-          >
-            <Quote className="h-5 w-5 text-[hsl(var(--accent))]" />
-            <blockquote className="mt-4 text-pretty text-foreground/90">
-              &ldquo;{t.quote}&rdquo;
-            </blockquote>
-            <figcaption className="mt-6 border-t border-border/70 pt-4 text-sm">
-              <div className="font-medium text-foreground">{t.name}</div>
-              <div className="text-muted-foreground">{t.title}</div>
-            </figcaption>
-          </motion.figure>
-        ))}
+    <Section number="05" label="Notes from people I've worked with">
+      <div className="py-20 md:py-28">
+        <div className="grid grid-cols-12 gap-6">
+          <div className="col-span-12 md:col-span-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+              {String(i + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+            </p>
+          </div>
+
+          <div className="col-span-12 md:col-span-9">
+            <AnimatePresence mode="wait">
+              <motion.figure
+                key={t.name}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <blockquote className="font-serif text-3xl leading-[1.2] tracking-tight text-foreground sm:text-4xl md:text-[44px]">
+                  <span className="text-[hsl(var(--accent))]">&ldquo;</span>
+                  {t.quote}
+                  <span className="text-[hsl(var(--accent))]">&rdquo;</span>
+                </blockquote>
+                <figcaption className="mt-8 flex items-baseline gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                  <span className="text-foreground">{t.name}</span>
+                  <span className="opacity-40">·</span>
+                  <span>{t.title}</span>
+                </figcaption>
+              </motion.figure>
+            </AnimatePresence>
+          </div>
+
+          <div className="col-span-12 mt-6 flex items-center gap-3 md:col-span-1 md:mt-0 md:flex-col md:justify-end">
+            <button
+              type="button"
+              aria-label="Previous"
+              onClick={() => setI((v) => (v - 1 + testimonials.length) % testimonials.length)}
+              className="grid h-9 w-9 place-items-center rounded-md border border-border text-muted-foreground transition hover:text-foreground"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next"
+              onClick={() => setI((v) => (v + 1) % testimonials.length)}
+              className="grid h-9 w-9 place-items-center rounded-md border border-border text-muted-foreground transition hover:text-foreground"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
       </div>
     </Section>
   );
