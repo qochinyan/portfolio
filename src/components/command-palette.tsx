@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Briefcase,
   Calendar,
   Code2,
@@ -13,8 +12,7 @@ import {
   Mail,
   Moon,
   Search,
-  Sun,
-  Wrench
+  Sun
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 import { useTheme } from "next-themes";
@@ -110,16 +108,14 @@ export function CommandPalette() {
       { id: "nav-experience", label: "Experience", group: "Pages", icon: <Calendar className="h-4 w-4" />, href: "/#experience" },
       { id: "nav-stack", label: "Stack", group: "Pages", icon: <Layers className="h-4 w-4" />, href: "/#stack" },
       { id: "nav-contact", label: "Contact", group: "Pages", icon: <Mail className="h-4 w-4" />, href: "/#contact" },
-      { id: "page-now", label: "/ now — what I'm working on", group: "More", icon: <Calendar className="h-4 w-4" />, href: "/now" },
-      { id: "page-writing", label: "/ writing — essays & notes", group: "More", icon: <BookOpen className="h-4 w-4" />, href: "/writing" },
-      { id: "page-uses", label: "/ uses — tools & hardware", group: "More", icon: <Wrench className="h-4 w-4" />, href: "/uses" },
       ...projects.map((p) => ({
         id: `proj-${p.slug}`,
         label: p.title,
         group: "Projects",
         icon: <Code2 className="h-4 w-4" />,
         hint: p.year,
-        href: `/work/${p.slug}`
+        href: p.links.live ?? p.links.code ?? "#",
+        external: true
       })),
       { id: "cv", label: "Download CV", group: "Actions", icon: <ArrowRight className="h-4 w-4" />, href: site.cv, external: true },
       {

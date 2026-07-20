@@ -1,12 +1,13 @@
-// PLACEHOLDER CONTENT — replace each TODO with real data before going live.
+// Real projects from Aren's portfolio. URLs are real and live.
+// Year + 1-line summary are best-guess placeholders — TODO confirm with Aren.
 
 export type CaseStudy = {
   role: string;
   team: string;
   duration: string;
-  context: string; // 1-2 paragraph context
+  context: string;
   decisions: { title: string; body: string }[];
-  architecture: string[]; // bullet points describing the system
+  architecture: string[];
   learnings: string[];
   metrics: { label: string; value: string }[];
 };
@@ -15,9 +16,9 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
-  problem: string;
-  solution: string;
-  impact: string[];
+  problem?: string;
+  solution?: string;
+  impact?: string[];
   stack: string[];
   links: { live?: string; code?: string; case?: string };
   featured?: boolean;
@@ -27,121 +28,101 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    // TODO: replace with your strongest shipped product
-    slug: "fintrack",
-    title: "FinTrack — multi-tenant SaaS for SMB finance ops",
+    slug: "seerendipity",
+    title: "Seerendipity",
     summary:
-      "B2B platform replacing spreadsheets for ~600 SMBs. Owned architecture, auth, billing, and a real-time reporting layer.",
-    problem:
-      "SMBs juggled 4–6 tools to reconcile cashflow. Existing platforms were too enterprise; spreadsheets broke at scale.",
-    solution:
-      "Designed a modular Next.js + tRPC + Postgres app with per-tenant row-level security, Stripe billing, and a streaming reports engine over ClickHouse.",
-    impact: [
-      "Cut close-of-month reporting from ~3 days to <2 hours",
-      "Scaled to 600 paying tenants with p95 < 180ms on hot endpoints",
-      "Lifted activation from 34% → 61% via onboarding redesign"
-    ],
-    stack: ["Next.js", "TypeScript", "tRPC", "Postgres", "ClickHouse", "Stripe", "AWS"],
-    links: { live: "https://example.com", code: "https://github.com/qochinyan", case: "/work/fintrack" },
+      "Modern marketing site with strong typography, animated transitions, and pixel-tight responsive layouts.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "Framer Motion", "Figma"],
+    links: { live: "https://seerendipity.com" },
     featured: true,
-    year: "2025",
-    caseStudy: {
-      role: "Tech lead, fullstack",
-      team: "4 engineers, 1 designer, 1 PM",
-      duration: "11 months · launched Q2 2025",
-      context:
-        "FinTrack started as a spreadsheet replacement for a single agency, then grew into a multi-tenant SaaS used by ~600 SMBs across 8 countries. I joined as the second engineer and led the rebuild from a Rails monolith into a modular Next.js + tRPC + Postgres app, owning architecture, billing, and the real-time reporting pipeline.",
-      decisions: [
-        {
-          title: "Postgres row-level security over service-side filtering",
-          body: "RLS pushed tenant isolation into the database, removing entire classes of access bugs. We pay a small query-plan tax for the safety; haven't had a single tenant-leak incident in 14 months."
-        },
-        {
-          title: "ClickHouse for reports, Postgres for everything else",
-          body: "Reports were killing OLTP perf. Streaming ledger events into ClickHouse via Debezium gave us sub-second p95 on dashboards while keeping the transactional store boring."
-        },
-        {
-          title: "tRPC, not GraphQL",
-          body: "Single team, single client. tRPC's type-safety + the velocity of skipping a separate schema was worth more than GraphQL's tooling. We can swap later if multiple clients show up."
-        }
-      ],
-      architecture: [
-        "Next.js App Router on Vercel · React Server Components for the bulk of pages",
-        "tRPC server in Edge runtime where latency matters, Node runtime for heavy work",
-        "Postgres on Neon · Drizzle ORM · row-level security keyed on tenant_id",
-        "ClickHouse on self-hosted EC2 · Debezium → Kafka → CH ingestion pipeline",
-        "Stripe Billing for subscriptions, usage-based metering for premium tier",
-        "Inngest for async jobs (close-of-month, exports, webhooks)",
-        "Sentry + PostHog + custom on-call dashboard in Grafana"
-      ],
-      learnings: [
-        "RLS is amazing for safety but punishes you on poorly-indexed queries — invest in pg_stat_statements early.",
-        "We over-rotated on micro-services for ~3 months. Pulled them back into a modular monolith. Net latency win, halved on-call load.",
-        "Observability before scale, not after. The day we needed it most we already had it."
-      ],
-      metrics: [
-        { label: "Tenants at GA", value: "612" },
-        { label: "p95 hot endpoints", value: "180ms" },
-        { label: "Close-of-month time", value: "3 days → 2 hrs" },
-        { label: "Activation rate", value: "34% → 61%" }
-      ]
-    }
+    year: "2025"
   },
   {
-    // TODO: replace
-    slug: "edge-ai-search",
-    title: "Edge AI search for a docs platform",
+    slug: "fanza-tech",
+    title: "Fanza Tech",
     summary:
-      "Embedded semantic search into a docs product used by 40k devs/month, served from the edge with sub-100ms latency.",
-    problem:
-      "Keyword search produced poor recall on technical docs. Hosted vector search was too slow and expensive at the edge.",
-    solution:
-      "Built a hybrid BM25 + vector pipeline with chunked embeddings stored in Turso, served via Cloudflare Workers and streamed to the client.",
-    impact: [
-      "p95 search latency: 720ms → 90ms globally",
-      "Search-led conversion to signup +28%",
-      "Cut search infra cost by ~60%"
-    ],
-    stack: ["Cloudflare Workers", "Turso", "OpenAI", "TypeScript", "React"],
-    links: { live: "https://example.com", code: "https://github.com/qochinyan" },
+      "Studio site for a multi-product ecosystem. Owned UI, motion, performance, and SEO from Figma to production.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "GA4", "SEO"],
+    links: { live: "https://fanza.tech" },
+    featured: true,
+    year: "2025"
+  },
+  {
+    slug: "lumex-agency",
+    title: "Lumex Agency",
+    summary:
+      "Agency site with interaction-led storytelling, fine type hierarchy, and a custom CMS surface.",
+    stack: ["Next.js", "TypeScript", "Sanity / CMS", "Framer Motion", "Vercel"],
+    links: { live: "https://lumexagency.com", code: "https://github.com/arenlumex" },
+    featured: true,
     year: "2024"
   },
   {
-    // TODO: replace
-    slug: "realtime-collab",
-    title: "Realtime collaboration for a design tool",
+    slug: "earendel-artists",
+    title: "Earendel Artists",
     summary:
-      "CRDT-based collaboration layer added to a design product, supporting 50+ concurrent editors per doc.",
-    problem:
-      "Last-write-wins conflicts were destroying user work. WebSocket fan-out couldn't survive bursty edits.",
-    solution:
-      "Adopted Yjs with a custom presence layer over WebTransport; stitched persistence to Postgres + S3 snapshots.",
-    impact: [
-      "Zero data-loss incidents in 6 months post-launch",
-      "Supported 50+ concurrent editors per doc with no perceptible lag",
-      "Released as an internal SDK reused by 3 other product teams"
-    ],
-    stack: ["Yjs", "Node", "WebTransport", "Postgres", "S3", "React"],
-    links: { code: "https://github.com/qochinyan" },
+      "Editorial site for an artist roster. Tightly crafted grid system, accessible navigation, AI-search-ready metadata.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "OG", "WCAG"],
+    links: { live: "https://earendelartists.com" },
+    featured: true,
     year: "2024"
   },
   {
-    // TODO: replace
-    slug: "devtool-cli",
-    title: "OSS CLI for monorepo task orchestration",
+    slug: "omakase-music",
+    title: "Omakase Music",
     summary:
-      "Open-source TypeScript CLI that parallelizes tasks across pnpm workspaces with smart caching.",
-    problem:
-      "CI runs in our monorepo took 28 minutes; existing tools were either too heavy or too opinionated.",
-    solution:
-      "Built a lean Rust-backed task runner with content-addressed cache and remote cache adapter for S3/R2.",
-    impact: [
-      "CI time: 28min → 6min on warm cache",
-      "Adopted by 3 other teams internally",
-      "Public: 1.2k GitHub stars"
-    ],
-    stack: ["TypeScript", "Rust", "pnpm", "S3", "GitHub Actions"],
-    links: { code: "https://github.com/qochinyan" },
+      "Music brand site with animated audio cues and a soft, immersive interaction layer.",
+    stack: ["Next.js", "Web Audio API", "Tailwind", "Motion"],
+    links: { live: "https://omakasemusic.com" },
+    year: "2024"
+  },
+  {
+    slug: "gray-area",
+    title: "Gray Area",
+    summary:
+      "Microsite under the Fanza ecosystem — experimental layout, custom interaction primitives.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "Vercel"],
+    links: { live: "https://grayarea.fanza.tech" },
+    year: "2024"
+  },
+  {
+    slug: "see-rs",
+    title: "See RS",
+    summary: "Compact product/marketing site. Snappy, minimal, performance-led.",
+    stack: ["Next.js", "TypeScript", "Tailwind"],
+    links: { live: "https://see.rs" },
+    year: "2024"
+  },
+  {
+    slug: "nova-pixels",
+    title: "Nova Pixels Design",
+    summary: "Design studio site with detailed showcase patterns and project case-study layouts.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "Sanity / CMS"],
+    links: { live: "https://novapixelsdesign.com" },
+    year: "2024"
+  },
+  {
+    slug: "nxt-armor",
+    title: "Nxt Armor",
+    summary: "Product brand site with conversion-aware structure and accessible interaction patterns.",
+    stack: ["Next.js", "TypeScript", "Tailwind", "GA4"],
+    links: { live: "https://nxtarmor.com" },
+    year: "2023"
+  },
+  {
+    slug: "exclusive-mens-spa",
+    title: "Exclusive Men's Spa",
+    summary: "Service business site — booking flow, SEO, multilingual considerations.",
+    stack: ["WordPress", "Custom theme", "PHP", "SEO"],
+    links: { live: "https://exclusivemensspa.com" },
+    year: "2023"
+  },
+  {
+    slug: "blue-sky-puppies",
+    title: "Blue Sky Puppies",
+    summary: "Consumer brand site with conversion funnels and an editorial gallery layout.",
+    stack: ["WordPress", "Custom theme", "PHP"],
+    links: { live: "https://blueskypuppies.com" },
     year: "2023"
   }
 ];
@@ -156,103 +137,100 @@ export type Experience = {
   stack: string[];
 };
 
+// TODO replace with Aren's real roles, dates, bullets
 export const experience: Experience[] = [
   {
-    // TODO
-    company: "Acme SaaS",
-    role: "Senior Fullstack Engineer",
+    company: "Lumex Agency",
+    role: "Senior Frontend / Fullstack Engineer",
     start: "2023",
     end: "Present",
     location: "Remote",
     bullets: [
-      "Tech-lead for billing and reporting domain (4 engineers); owned architecture and roadmap.",
-      "Migrated from a Rails monolith to Next.js + tRPC + Postgres without downtime over 9 months.",
-      "Drove p95 latency on hot endpoints from 1.2s → 180ms via query plans, caching, and indexing."
+      "Led front-end + UI/UX implementation across multiple client products — Figma to production.",
+      "Owned interaction design, animation craft, and performance budgets for shipped sites.",
+      "Drove SEO and accessibility (WCAG) across the agency's delivery pipeline."
     ],
-    stack: ["Next.js", "TypeScript", "Node", "Postgres", "AWS"]
+    stack: ["Next.js", "TypeScript", "Tailwind", "Motion", "Sanity", "Vercel"]
   },
   {
-    // TODO
-    company: "Studio XYZ",
+    company: "Apex Media Masters",
     role: "Fullstack Engineer",
-    start: "2021",
+    start: "2022",
     end: "2023",
-    location: "Yerevan / Hybrid",
+    location: "Hybrid",
     bullets: [
-      "Shipped 12+ client products spanning marketing sites, dashboards, and a design tool.",
-      "Built shared UI/auth packages used across 8 projects, cutting kickoff time by ~40%.",
-      "Mentored 3 juniors; ran weekly code reviews and intro-to-systems sessions."
+      "Built and maintained internal corporate products — CMS-based and from-scratch.",
+      "Implemented API integrations, GA4 analytics, and CI/CD for production deployments.",
+      "Audited and improved Lighthouse, OG, and accessibility across the company's stack."
     ],
-    stack: ["React", "Next.js", "Node", "Postgres", "Vercel"]
+    stack: ["React", "Next.js", "Node.js", "WordPress", "GA4"]
   },
   {
-    // TODO
-    company: "Freelance",
+    company: "Freelance / Studio work",
     role: "Frontend Engineer",
     start: "2020",
-    end: "2021",
+    end: "2022",
     location: "Remote",
     bullets: [
-      "Delivered React/TypeScript frontends for 6 international clients (US, EU, MENA).",
-      "Specialized in performance work: Lighthouse 60s → 95+, INP under 200ms on key flows."
+      "Delivered marketing sites, dashboards, and brand experiences for international clients.",
+      "Translated Figma designs into production-ready interfaces with strong motion + a11y."
     ],
-    stack: ["React", "TypeScript", "Tailwind", "Vite"]
+    stack: ["React", "TypeScript", "Tailwind", "WordPress"]
   }
 ];
 
 export const stack: { group: string; items: string[] }[] = [
   {
     group: "Frontend",
-    items: ["TypeScript", "React", "Next.js", "Tailwind", "shadcn/ui", "Framer Motion", "TanStack Query", "Zustand"]
+    items: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Sass / SCSS",
+      "shadcn/ui",
+      "Motion / Framer Motion",
+      "GSAP"
+    ]
   },
   {
-    group: "Backend",
-    items: ["Node.js", "tRPC", "GraphQL", "REST", "NestJS", "Express", "Hono", "Bun"]
+    group: "Backend & CMS",
+    items: ["Node.js", "Express", "REST APIs", "WordPress (custom themes & plugins)", "Sanity", "Strapi"]
   },
   {
-    group: "Data",
-    items: ["PostgreSQL", "Redis", "Prisma", "Drizzle", "ClickHouse", "MongoDB", "Elasticsearch"]
+    group: "Design → Code",
+    items: ["Figma", "Pixel-tight responsive systems", "Interaction & motion design", "Design tokens", "Component libraries"]
   },
   {
-    group: "Infra & DevOps",
-    items: ["AWS", "Vercel", "Cloudflare", "Docker", "Terraform", "GitHub Actions", "Nginx"]
+    group: "SEO & Discoverability",
+    items: [
+      "Technical SEO (metadata, OG, sitemap, robots)",
+      "Lighthouse audits",
+      "OG Validator (orcascan.com)",
+      "AI-search readiness (Google AI Overviews, ChatGPT search)",
+      "Schema / JSON-LD"
+    ]
   },
   {
-    group: "Quality & Tooling",
-    items: ["Vitest", "Playwright", "Jest", "ESLint", "Sentry", "PostHog", "Storybook"]
+    group: "Accessibility & Quality",
+    items: ["WCAG 2.1", "IBM Equal Access", "Keyboard & SR testing", "Core Web Vitals", "Performance budgets"]
+  },
+  {
+    group: "Infra & Ops",
+    items: ["Vercel", "Netlify", "Docker", "GitHub Actions", "Nginx", "GA4"]
   }
 ];
 
 export type Testimonial = { quote: string; name: string; title: string };
 
-export const testimonials: Testimonial[] = [
-  {
-    // TODO: replace with real quote (LinkedIn rec, manager email, etc.)
-    quote:
-      "Aren is the engineer you put on the hard problem and stop worrying about it. He owns it end-to-end and lifts the team while doing it.",
-    name: "Jane Doe",
-    title: "VP Engineering, Acme SaaS"
-  },
-  {
-    // TODO
-    quote:
-      "Rare combination of senior systems thinking and a great product instinct. He shipped two of our biggest wins last year.",
-    name: "John Smith",
-    title: "CTO, Studio XYZ"
-  },
-  {
-    // TODO
-    quote:
-      "Best collaborator I've worked with. Clear communication, pragmatic decisions, and consistently high-quality code.",
-    name: "Anna Petrosyan",
-    title: "Staff Engineer, ContractCo"
-  }
-];
+// Real testimonials TBD — keep empty until Aren provides real LinkedIn-recommendation
+// quotes. The section in the home page is currently disabled.
+export const testimonials: Testimonial[] = [];
 
 export const stats = [
-  // TODO: tune these to your real numbers
+  // TODO calibrate to real numbers from Aren's CV
   { label: "Years building", value: "6+" },
-  { label: "Products shipped", value: "20+" },
-  { label: "Production users served", value: "1M+" },
-  { label: "OSS stars", value: "1.2k" }
+  { label: "Projects shipped", value: "30+" },
+  { label: "Live production sites", value: "11" },
+  { label: "Lighthouse target", value: "95+" }
 ];

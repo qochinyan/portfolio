@@ -5,11 +5,13 @@ import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { AnimatedLink } from "@/components/ui/animated-link";
 import { Magnetic } from "@/components/ui/magnetic";
+import { BgParticles } from "@/components/bg/contact/particles";
 import { site } from "@/lib/site";
 
 export function Contact() {
   return (
-    <Section id="contact" number="06" label="Contact">
+    <Section id="contact" number="05" label="Contact" className="overflow-hidden">
+      <BgParticles />
       <div className="grid grid-cols-12 gap-6 py-24 md:py-32">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -23,8 +25,9 @@ export function Contact() {
             <br /> a <em>project</em>, an <em>idea?</em>
           </h2>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            I&apos;m open to senior fullstack roles and selective consulting.
-            Email is fastest &mdash; I usually reply within a day.
+            I&apos;m open to senior fullstack &amp; design-engineering roles
+            and selective consulting. Email is fastest &mdash; I usually reply
+            within a day.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-5">
@@ -58,12 +61,17 @@ export function Contact() {
             </li>
             <li>
               <AnimatedLink href={site.social.github} target="_blank" rel="noopener noreferrer">
-                GitHub <span className="font-mono text-xs">↗</span>
+                GitHub · qochinyan <span className="font-mono text-xs">↗</span>
               </AnimatedLink>
             </li>
             <li>
-              <AnimatedLink href={site.social.x} target="_blank" rel="noopener noreferrer">
-                X / Twitter <span className="font-mono text-xs">↗</span>
+              <AnimatedLink href={site.social.githubWork} target="_blank" rel="noopener noreferrer">
+                GitHub · arenlumex <span className="font-mono text-xs">↗</span>
+              </AnimatedLink>
+            </li>
+            <li>
+              <AnimatedLink href={site.social.behance} target="_blank" rel="noopener noreferrer">
+                Behance · blackar <span className="font-mono text-xs">↗</span>
               </AnimatedLink>
             </li>
           </ul>

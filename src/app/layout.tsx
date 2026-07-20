@@ -5,6 +5,7 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { CommandPalette } from "@/components/command-palette";
+import { MouseProvider } from "@/components/bg/mouse-provider";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -83,15 +84,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         id="top"
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <div
-            aria-hidden
-            className="grain pointer-events-none fixed inset-0 z-[1] opacity-[0.04] mix-blend-overlay"
-          />
-          <ScrollProgress />
-          <CommandPalette />
-          <Nav />
-          <main>{children}</main>
-          <Footer />
+          <MouseProvider>
+            <div
+              aria-hidden
+              className="grain pointer-events-none fixed inset-0 z-[1] opacity-[0.04] mix-blend-overlay"
+            />
+            <ScrollProgress />
+            <CommandPalette />
+            <Nav />
+            <main>{children}</main>
+            <Footer />
+          </MouseProvider>
         </ThemeProvider>
         <script
           type="application/ld+json"

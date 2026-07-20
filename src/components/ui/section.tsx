@@ -15,17 +15,17 @@ export function Section({
   children?: ReactNode;
 } & HTMLAttributes<HTMLElement>) {
   return (
-    <section id={id} className={cn("relative", className)} {...props}>
+    <section id={id} className={cn("relative scroll-mt-24", className)} {...props}>
       {(number || label) && (
         <div className="mx-auto max-w-6xl px-6">
-          <div className="flex items-baseline gap-6 border-t border-border/70 pt-8">
+          <div className="flex items-baseline gap-6 border-t border-border/70 pt-10">
             {number && (
-              <span className="font-mono text-xs tracking-widest text-muted-foreground tabular">
+              <span className="font-mono text-[11px] tracking-[0.22em] text-muted-foreground tabular">
                 {number}
               </span>
             )}
             {label && (
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
                 {label}
               </span>
             )}

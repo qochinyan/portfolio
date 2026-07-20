@@ -4,19 +4,26 @@ import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Section } from "@/components/ui/section";
+import { Bg3DPerspectiveGrid } from "@/components/bg/3d/perspective-grid";
 import { experience } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export function Experience() {
   return (
-    <Section id="experience" number="03" label="Experience">
-      <div className="py-16 md:py-24">
+    <Section
+      id="experience"
+      number="03"
+      label="Experience · placeholder pending CV"
+      className="overflow-hidden"
+    >
+      <Bg3DPerspectiveGrid />
+      <div className="py-20 md:py-28">
         <motion.h2
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
-          className="max-w-3xl font-serif text-[40px] leading-[1.02] tracking-tight sm:text-[56px] md:text-[64px]"
+          className="max-w-3xl font-serif text-[44px] leading-[0.98] tracking-[-0.02em] sm:text-[64px] md:text-[80px]"
         >
           Where I&apos;ve <em>worked</em>, what I shipped.
         </motion.h2>

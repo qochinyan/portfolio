@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Section } from "@/components/ui/section";
 import { AnimatedLink } from "@/components/ui/animated-link";
 import { ProjectVisual } from "@/components/ui/project-visual";
+import { Bg3DParallax } from "@/components/bg/3d/parallax-dots";
 import { projects, type Project } from "@/lib/data";
 
 export function Projects() {
@@ -13,14 +14,15 @@ export function Projects() {
   const rest = projects.filter((p) => p !== featured);
 
   return (
-    <Section id="projects" number="02" label="Selected work">
-      <div className="py-16 md:py-24">
+    <Section id="projects" number="02" label="Selected work" className="overflow-hidden">
+      <Bg3DParallax />
+      <div className="py-20 md:py-28">
         <motion.h2
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
-          className="max-w-3xl font-serif text-[40px] leading-[1.02] tracking-tight sm:text-[56px] md:text-[64px]"
+          className="max-w-3xl font-serif text-[44px] leading-[0.98] tracking-[-0.02em] sm:text-[64px] md:text-[80px]"
         >
           A handful of <em>real things</em> I&apos;ve shipped.
         </motion.h2>
@@ -101,20 +103,23 @@ function FeaturedProject({ project }: { project: Project }) {
       </div>
 
       <div className="col-span-12 md:col-span-7">
-        {/* Editorial detail panel — Problem / Solution / Impact */}
-        <dl className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-          <Detail label="Problem">{project.problem}</Detail>
-          <Detail label="Solution">{project.solution}</Detail>
-          <Detail label="Impact">
-            <ul className="space-y-1.5">
-              {project.impact.map((i) => (
-                <li key={i} className="text-foreground/90">
-                  · {i}
-                </li>
-              ))}
-            </ul>
-          </Detail>
-        </dl>
+        {(project.problem || project.solution || (project.impact && project.impact.length > 0)) && (
+          <dl className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {project.problem && <Detail label="Problem">{project.problem}</Detail>}
+            {project.solution && <Detail label="Solution">{project.solution}</Detail>}
+            {project.impact && project.impact.length > 0 && (
+              <Detail label="Impact">
+                <ul className="space-y-1.5">
+                  {project.impact.map((i) => (
+                    <li key={i} className="text-foreground/90">
+                      · {i}
+                    </li>
+                  ))}
+                </ul>
+              </Detail>
+            )}
+          </dl>
+        )}
 
         <ProjectVisual
           slug={project.slug}

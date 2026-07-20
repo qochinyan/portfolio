@@ -1,12 +1,14 @@
 import { Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/brand-icons";
 import { AnimatedLink } from "@/components/ui/animated-link";
+import { BgWave } from "@/components/bg/contact/wave";
 import { site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="mt-32 border-t border-border/70">
-      <div className="mx-auto max-w-6xl px-6 py-14">
+    <footer className="relative mt-32 border-t border-border/70 overflow-hidden">
+      <BgWave />
+      <div className="relative mx-auto max-w-6xl px-6 py-14">
         <div className="grid gap-10 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-6">
             <p className="font-serif text-4xl leading-[1.05] tracking-tight md:text-5xl">
@@ -34,13 +36,6 @@ export function Footer() {
                   </AnimatedLink>
                 </li>
               ))}
-              {site.meta.map((item) => (
-                <li key={item.href}>
-                  <AnimatedLink href={item.href} className="text-muted-foreground">
-                    {item.label}
-                  </AnimatedLink>
-                </li>
-              ))}
             </ul>
           </div>
 
@@ -56,7 +51,27 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-muted-foreground"
                 >
-                  GitHub <span className="font-mono text-[10px]">↗</span>
+                  GitHub · qochinyan <span className="font-mono text-[10px]">↗</span>
+                </AnimatedLink>
+              </li>
+              <li>
+                <AnimatedLink
+                  href={site.social.githubWork}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground"
+                >
+                  GitHub · arenlumex <span className="font-mono text-[10px]">↗</span>
+                </AnimatedLink>
+              </li>
+              <li>
+                <AnimatedLink
+                  href={site.social.behance}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground"
+                >
+                  Behance · blackar <span className="font-mono text-[10px]">↗</span>
                 </AnimatedLink>
               </li>
               <li>
@@ -69,23 +84,13 @@ export function Footer() {
                   LinkedIn <span className="font-mono text-[10px]">↗</span>
                 </AnimatedLink>
               </li>
-              <li>
-                <AnimatedLink
-                  href={site.social.x}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground"
-                >
-                  X / Twitter <span className="font-mono text-[10px]">↗</span>
-                </AnimatedLink>
-              </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <p className="font-mono">
-            © {new Date().getFullYear()} {site.name} · v2.0
+            © {new Date().getFullYear()} {site.name} · v3
           </p>
           <div className="flex items-center gap-2">
             <SocialIcon href={site.social.github} label="GitHub">
