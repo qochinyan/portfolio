@@ -15,8 +15,9 @@ export default async function OpengraphImage() {
           width: "100%",
           display: "flex",
           flexDirection: "column",
-          background:
-            "radial-gradient(circle at 20% 0%, rgba(139,92,246,0.35), transparent 50%), radial-gradient(circle at 80% 100%, rgba(59,130,246,0.25), transparent 50%), #0a0a0c",
+          backgroundColor: "#0a0a0c",
+          // background:
+          //   "radial-gradient(circle at 20% 0%, rgba(139,92,246,0.35), transparent 50%), radial-gradient(circle at 80% 100%, rgba(59,130,246,0.25), transparent 50%), #0a0a0c",
           color: "white",
           padding: "80px",
           fontFamily: "system-ui, sans-serif"
