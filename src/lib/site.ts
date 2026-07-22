@@ -9,7 +9,7 @@ export const site = {
   url: "https://qochinyan.com",
   email: "arenqochinyan5@gmail.com",
   location: "Yerevan, Armenia · Remote",
-  cv: "/CV-Aren-Qochinyan.pdf",
+  cv: "/Aren_Qochinyan_Resume_2026.pdf",
   social: {
     github: "https://github.com/qochinyan",
     githubWork: "https://github.com/arenlumex",

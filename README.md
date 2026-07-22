@@ -46,7 +46,7 @@ All copy lives in two files:
 
 Each placeholder is marked with a `// TODO` comment. Replace before going live.
 
-The CV PDF lives at `public/CV-Aren-Qochinyan.pdf`.
+The CV PDF lives at `public/Aren_Qochinyan_Resume_2026.pdf`.
 
 ## Deployment
 
