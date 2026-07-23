@@ -32,7 +32,7 @@ export function About() {
             className="mt-10 max-w-2xl space-y-6 text-base leading-relaxed text-muted-foreground sm:text-[17px]"
           >
             <p>
-              I'm a Senior Full Stack Engineer specializing in scalable web applications, SaaS platforms, and AI-powered
+              I&apos;m a Senior Full Stack Engineer specializing in scalable web applications, SaaS platforms, and AI-powered
               products. I design and build production-ready software across frontend, backend, databases, cloud
               infrastructure, and system architecture.
             </p>
