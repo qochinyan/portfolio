@@ -231,6 +231,6 @@ export const stats = [
   // TODO calibrate to real numbers from Aren's CV
   { label: "Years building", value: "6+" },
   { label: "Projects shipped", value: "30+" },
-  { label: "Live production sites", value: "11" },
+  { label: "Live production sites", value: "20+" },
   { label: "Lighthouse target", value: "95+" }
 ];

@@ -12,12 +12,11 @@ import { projects } from "@/lib/data";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const headline: { text: string; serif?: boolean; italic?: boolean }[] = [
-  { text: "Modern", italic: true, serif: true },
-  { text: "web" },
-  { text: "products" },
+  { text: "Scalable", italic: true, serif: true },
+  { text: "software" },
   { text: "—", italic: true, serif: true },
   { text: "from", italic: true, serif: true },
-  { text: "Figma" },
+  { text: "idea" },
   { text: "to", italic: true, serif: true },
   { text: "production." }
 ];
@@ -41,8 +40,7 @@ export function Hero() {
             00 /
           </span>
           <span className="col-span-10 font-mono text-[10px] uppercase tracking-[0.22em] sm:text-[11px] md:col-span-11">
-            Index <span className="mx-2 opacity-40">·</span>{" "}
-            <span className="text-foreground">{site.location}</span>
+            Index <span className="mx-2 opacity-40">·</span> <span className="text-foreground">{site.location}</span>
             <span className="mx-2 opacity-40">·</span>
             <span className="inline-flex items-center gap-1.5">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-[hsl(var(--accent))] blink" />
@@ -94,10 +92,9 @@ export function Hero() {
           className="mt-12 grid grid-cols-12 gap-x-6 gap-y-10 md:gap-x-10"
         >
           <p className="col-span-12 max-w-xl text-pretty text-[17px] leading-relaxed text-muted-foreground sm:text-lg md:col-span-7">
-            I&apos;m <span className="text-foreground">Aren</span> — senior fullstack
-            engineer focused on front-end, UI/UX, animation, and fullstack delivery.
-            Clean UI, performance, accessibility, and SEO are the floor, not the
-            ceiling.
+            I&apos;m <span className="text-foreground">Aren</span> — Senior Full Stack Engineer focused on building
+            scalable, high-performance software across frontend, backend, databases, cloud infrastructure, and system
+            architecture. Performance, security, accessibility, and SEO are the baseline.
           </p>
 
           <div className="col-span-12 flex flex-wrap items-center gap-4 md:col-span-5 md:justify-end">
@@ -120,10 +117,7 @@ export function Hero() {
                 CV
               </a>
             </Magnetic>
-            <AnimatedLink
-              href={site.social.email}
-              className="text-sm text-muted-foreground"
-            >
+            <AnimatedLink href={site.social.email} className="text-sm text-muted-foreground">
               {site.email}
             </AnimatedLink>
           </div>

@@ -19,9 +19,9 @@ export function About() {
             transition={{ duration: 0.5 }}
             className="font-serif text-[44px] leading-[0.98] tracking-[-0.02em] sm:text-[64px] md:text-[80px]"
           >
-            Design engineer.
+            Fullstack engineer.
             <br />
-            <em>Fullstack delivery.</em>
+            <em>Scalable Systems.</em>
           </motion.h2>
 
           <motion.div
@@ -32,26 +32,19 @@ export function About() {
             className="mt-10 max-w-2xl space-y-6 text-base leading-relaxed text-muted-foreground sm:text-[17px]"
           >
             <p>
-              I&apos;m a senior fullstack engineer focused on front-end, UI/UX,
-              animation, and fullstack delivery. I build modern, responsive
-              digital products with strong attention to user experience, clean
-              UI structure, interaction design, accessibility, and overall
-              product quality.
+              I'm a Senior Full Stack Engineer specializing in scalable web applications, SaaS platforms, and AI-powered
+              products. I design and build production-ready software across frontend, backend, databases, cloud
+              infrastructure, and system architecture.
             </p>
             <p>
-              I work closely with design teams, translating Figma into
-              production-ready interfaces &mdash; and I&apos;ve independently
-              handled UX decisions, interface logic, and feature implementation
-              when there&apos;s no designer in the room. I enjoy the seam between
-              design and engineering: that&apos;s where craft lives.
+              I enjoy solving complex engineering challenges—from designing APIs and optimizing database queries to
+              improving application performance, scalability, security, and developer experience. I take ownership of
+              the entire development lifecycle, from architecture and implementation to deployment and monitoring.
             </p>
             <p>
-              Daily build: React, Next.js, Node.js, TypeScript, Tailwind. I also
-              ship WordPress products &mdash; custom themes and plugins &mdash;
-              when the brief calls for a CMS. Technical SEO, accessibility
-              (WCAG, IBM Equal Access), Core Web Vitals, GA4 and modern
-              AI-search readiness all sit inside my delivery pipeline by
-              default.
+              My daily stack includes React, Next.js, Node.js, NestJS, TypeScript, PostgreSQL, Docker, Cloudflare, and
+              modern AI tooling. Performance, maintainability, accessibility (WCAG, IBM Equal Access), SEO, Core Web
+              Vitals, and clean architecture are built into every project from the start.
             </p>
           </motion.div>
         </div>
@@ -65,13 +58,8 @@ export function About() {
             className="divide-y divide-border/70 border-y border-border/70"
           >
             {stats.map((s) => (
-              <div
-                key={s.label}
-                className="flex items-baseline justify-between gap-6 py-5"
-              >
-                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                  {s.label}
-                </dt>
+              <div key={s.label} className="flex items-baseline justify-between gap-6 py-5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">{s.label}</dt>
                 <dd className="font-serif text-3xl tabular">
                   <Counter value={s.value} />
                 </dd>
@@ -79,13 +67,11 @@ export function About() {
             ))}
           </motion.dl>
 
-          <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            Currently
-          </p>
+          <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Currently</p>
           <p className="mt-3 text-[15px] leading-relaxed text-foreground/90">
-            Open to senior fullstack &amp; design-engineering roles &mdash; fully
-            remote (EU friendly). Selectively available for consulting through
-            2026.
+            Open to Senior Full Stack, AI & Software Engineering roles.
+            <br />
+            Available for consulting and long-term projects.
           </p>
         </div>
       </div>
