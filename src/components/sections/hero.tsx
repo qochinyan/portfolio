@@ -14,7 +14,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const headline: { text: string; serif?: boolean; italic?: boolean }[] = [
   { text: "Scalable", italic: true, serif: true },
   { text: "software" },
-  { text: "—", italic: true, serif: true },
+  // { text: "—", italic: true, serif: true },
   { text: "from", italic: true, serif: true },
   { text: "idea" },
   { text: "to", italic: true, serif: true },
