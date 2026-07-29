@@ -137,45 +137,48 @@ export type Experience = {
   stack: string[];
 };
 
-// TODO replace with Aren's real roles, dates, bullets
+// TODO replace with Aren't real roles, dates, bullets - UPDATE: Synced with 2026 Resume
 export const experience: Experience[] = [
   {
-    company: "Lumex Agency",
-    role: "Senior Frontend / Fullstack Engineer",
-    start: "2023",
-    end: "Present",
-    location: "Remote",
-    bullets: [
-      "Led front-end + UI/UX implementation across multiple client products — Figma to production.",
-      "Owned interaction design, animation craft, and performance budgets for shipped sites.",
-      "Drove SEO and accessibility (WCAG) across the agency's delivery pipeline."
-    ],
-    stack: ["Next.js", "TypeScript", "Tailwind", "Motion", "Sanity", "Vercel"]
-  },
-  {
     company: "Apex Media Masters",
-    role: "Fullstack Engineer",
-    start: "2022",
-    end: "2023",
-    location: "Hybrid",
+    role: "Fullstack Developer",
+    start: "Sep 2024",
+    end: "Present",
+    location: "Miami, US · Remote",
     bullets: [
-      "Built and maintained internal corporate products — CMS-based and from-scratch.",
-      "Implemented API integrations, GA4 analytics, and CI/CD for production deployments.",
-      "Audited and improved Lighthouse, OG, and accessibility across the company's stack."
+      "Build and maintain 30+ AI-driven apps for Western markets, each serving 10K to 1M users.",
+      "Led the infrastructure migration of 10+ of these apps from self-managed Kubernetes to Cloudflare's serverless stack (Workers, D1, R2), saving an estimated ~$5,000/month on infrastructure with significantly less ops overhead.",
+      "Executed database migrations from PostgreSQL to Cloudflare D1 (SQLite) myself, handling schema conversion, data dumps, and final cutovers.",
+      "Migrated storage from AWS S3 to Cloudflare R2 and built a custom CMS adapter for the new bucket logic.",
+      "Designed and built a multi-agent AI pipeline (Node.js & TypeScript) running on two e-commerce products with 12+ agents handling keyword research, competitor crawling (via Playwright MCP), content and image generation, schema markup, SEO audit, launch verification, and CMS publishing.",
+      "Developed a custom CLI wrapper routing agent calls through the Claude Code binary to hit flat-rate subscription pricing rather than per-call API billing, implementing a fallback mechanism for Vision tasks.",
+      "Owned architecture decisions under tight deadlines, proposed what to ship versus cut, and built reusable internal libraries that the team shared across projects."
     ],
-    stack: ["React", "Next.js", "Node.js", "WordPress", "GA4"]
+    stack: ["Next.js", "Node.js", "TypeScript", "PostgreSQL", "Redux", "Better Auth", "Payload CMS", "Docker", "Kubernetes", "Cloudflare Workers", "D1", "R2"]
   },
   {
-    company: "Freelance / Studio work",
-    role: "Frontend Engineer",
-    start: "2020",
-    end: "2022",
-    location: "Remote",
+    company: "It's Real",
+    role: "React Developer",
+    start: "Apr 2022",
+    end: "Aug 2024",
+    location: "Moscow · Remote",
     bullets: [
-      "Delivered marketing sites, dashboards, and brand experiences for international clients.",
-      "Translated Figma designs into production-ready interfaces with strong motion + a11y."
+      "Built React applications with heavy state management and extensive API integration, focusing on UI performance.",
+      "Worked across the stack, from API integration to highly responsive interfaces with custom animations."
     ],
-    stack: ["React", "TypeScript", "Tailwind", "WordPress"]
+    stack: ["React", "TypeScript", "Redux", "REST APIs", "Framer Motion", "CSS Animations"]
+  },
+  {
+    company: "Upwork, Kwork, Gurus",
+    role: "Freelance & Statistical Programmer",
+    start: "2019",
+    end: "2022",
+    location: "Remote / Office",
+    bullets: [
+      "Freelance React and JavaScript development for international clients via Upwork and Kwork.",
+      "Worked as a statistical programmer at Gurus, processing regulated clinical-trial data following SDTM / CDISC standards in a compliance-heavy setup."
+    ],
+    stack: ["React", "JavaScript", "SDTM", "CDISC", "Compliance"]
   }
 ];
 
@@ -228,8 +231,8 @@ export type Testimonial = { quote: string; name: string; title: string };
 export const testimonials: Testimonial[] = [];
 
 export const stats = [
-  // TODO calibrate to real numbers from Aren's CV
-  { label: "Years building", value: "6+" },
+  // Calibrated to real numbers from Aren's CV
+  { label: "Years building", value: "7+" },
   { label: "Projects shipped", value: "30+" },
   { label: "Live production sites", value: "20+" },
   { label: "Lighthouse target", value: "95+" }

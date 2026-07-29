@@ -13,7 +13,7 @@ export function Experience() {
     <Section
       id="experience"
       number="03"
-      label="Experience · placeholder pending CV"
+      label="Experience"
       className="overflow-hidden"
     >
       <Bg3DPerspectiveGrid />
